@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, Phone, Mail, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Logo } from "./Logo";
 import { company, navLinks } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -51,7 +52,11 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
-          
+          <div className="hidden lg:block">
+            <Button asChild variant="gold" size="lg">
+              <Link to="/contact">Get a Consultation</Link>
+            </Button>
+          </div>
           <button
             type="button"
             className="inline-flex size-10 items-center justify-center rounded-md border lg:hidden"
@@ -76,7 +81,11 @@ export function SiteHeader() {
                   {link.label}
                 </Link>
               ))}
-              
+              <Button asChild variant="gold" size="xl" className="mt-4">
+                <Link to="/contact" onClick={() => setOpen(false)}>
+                  Get a Consultation
+                </Link>
+              </Button>
             </div>
           </nav>
         )}

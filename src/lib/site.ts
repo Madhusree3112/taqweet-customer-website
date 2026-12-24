@@ -1,3 +1,4 @@
+
 // Single source for TAQWEET business facts. Prices, documents and terms come from
 // quotation Q91126 (Amendment and Transfer of Commercial License, 09-11-2026).
 
@@ -20,7 +21,11 @@ export function whatsappLink(message: string) {
   return `https://wa.me/${company.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
-export type QuotationItem = { description: string; price: number; note?: string };
+export type QuotationItem = {
+  description: string;
+  price: number;
+  note?: string;
+};
 
 export const amendmentQuotation = {
   reference: "Q91126",
@@ -73,17 +78,30 @@ export const terms = [
   "In case of non-performance, the company will refund 80% of the full amount.",
 ] as const;
 
-export const tradeNameNote = "Three trade names are required to start the initial process.";
+export const tradeNameNote =
+  "Three trade names are required to start the initial process.";
 
 export const completionDays = 15;
 export const nonPerformanceRefundPercent = 80;
 
 export const serviceLines = [
+  // Original services
   "Business Services",
   "Consultation",
   "Legal Translation",
   "Home Services",
   "License Transactions",
+
+  // Additional services
+  "New Business License",
+  "Office Tenancy Contract",
+  "Old License Buy / Sell",
+  "License Renewal",
+  "Investor 2-Year Visa",
+  "Inspection & Quota Approval",
+  "Bank Account Opening",
+  "Taxes & VAT Registration / Fines",
+  "Typing Services",
 ] as const;
 
 export const navLinks = [

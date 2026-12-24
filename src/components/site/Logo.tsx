@@ -18,9 +18,11 @@ export function Logo({
         src="/taqweet-logo.png"
         alt="TAQWEET"
         className={cn(
-          "h-9 w-auto max-w-[220px] object-contain",
-          tone === "light" && "brightness-0 invert",
+          "h-6 w-auto md:h-7",
+          tone === "light" && "brightness-0 invert"
         )}
+        width={774}
+        height={105}
       />
     </Link>
   );

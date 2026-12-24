@@ -1,4 +1,6 @@
+import { Link } from "@tanstack/react-router";
 import { Phone } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { company } from "@/lib/site";
 
 export function CtaBand() {
@@ -11,14 +13,16 @@ export function CtaBand() {
             Ready to move your business forward in Abu Dhabi?
           </h2>
         </div>
-
-        <a
-          href={company.mobileHref}
-          className="inline-flex items-center gap-3 rounded-md border border-gold/60 px-6 py-4 text-base font-medium text-ink-foreground transition-colors hover:bg-ink-foreground/10"
-        >
-          <Phone className="size-5 text-gold" />
-          {company.mobile}
-        </a>
+        <div className="flex flex-wrap gap-3">
+          <Button asChild variant="gold" size="xl">
+            <Link to="/contact">Get a Consultation</Link>
+          </Button>
+          <Button asChild variant="outlineLight" size="xl">
+            <a href={company.mobileHref}>
+              <Phone /> {company.mobile}
+            </a>
+          </Button>
+        </div>
       </div>
     </section>
   );
